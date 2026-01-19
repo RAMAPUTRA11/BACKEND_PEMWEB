@@ -24,15 +24,18 @@ const cors = require("cors");
 
 const app = express();
 
+// CORS (AMAN UNTUK VERCEL)
 app.use(cors());
 app.use(express.json());
 
+// ROUTES
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/transaksi", require("./routes/transactionRoutes"));
 app.use("/api/withdraw", require("./routes/withdrawRoutes"));
 
+// PORT WAJIB PAKAI ENV
+const PORT = process.env.PORT || 3000;
 
-
-app.listen(3000, () => {
-  console.log("Backend jalan di http://localhost:3000");
+app.listen(PORT, () => {
+  console.log(`Backend jalan di port ${PORT}`);
 });
